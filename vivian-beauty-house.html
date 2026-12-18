@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIVIAN BEAUTY HOUSE — Luxury Skincare, Perfumes & Body Soaps</title>
+
+  <!-- Editorial Couture Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              950: '#040B1A',
+              900: '#07142E',
+              800: '#0D2452',
+              700: '#153A82',
+              600: '#1E54B7',
+              500: '#2E73E8',
+              400: '#5FA0FF',
+            },
+            aurum: {
+              100: '#FFF8D6',
+              200: '#FCEAA3',
+              300: '#F7D76B',
+              400: '#EBC241',
+              500: '#D4AF37',
+              600: '#A9851C',
+            },
+            mist: {
+              50: '#F6F9FF',
+              100: '#EBF2FF',
+              200: '#D8E5FF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       VIVIAN BEAUTY HOUSE — SAPPHIRE BLUE & SHINY GOLD
+       BRAND-NEW MOTION SYSTEM:
+       1. Woman by a Lake Preloader (NO load bar, flowing hair & water ripples)
+       2. Split-Horizon Majestic Curtain Reveal
+       3. Animated Crystal-Lotus Emblem Logo (breathing glow + spinning aura)
+       4. Water-Ripple + Golden-Orb Click Burst
+       5. Split-Panel & Skew-Float Scroll Reveals
+       6. Liquid-Glass Diagonal Page Wipe
+       ===================================================================== */
+    :root {
+      --ease-majestic: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-liquid: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bg: #F4F8FF;
+      --card: rgba(255, 255, 255, 0.86);
+      --ink: #07142E;
+      --muted: #3A4D70;
+      --border: rgba(30, 84, 183, 0.20);
+      --gold: #D4AF37;
+      --gold-shine: #FCEAA3;
+    }
+
+    html.dark {
+      --bg: #040B1A;
+      --card: rgba(9, 24, 54, 0.82);
+      --ink: #F4F8FF;
+      --muted: #A9BEE2;
+      --border: rgba(235, 194, 65, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.55s var(--ease-majestic), color 0.55s var(--ease-majestic);
+    }
+
+    /* Ambient Sapphire & Gold Shimmer Mesh */
+    .dark .sapphire-mesh {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(46, 115, 232, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(21, 58, 130, 0.45) 0%, transparent 55%),
+        #040B1A;
+    }
+    html:not(.dark) .sapphire-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(46, 115, 232, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.22) 0%, transparent 40%),
+        #F4F8FF;
+    }
+
+    /* Top Gold Scroll Line */
+    #scroll-glow {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px; width: 0%;
+      z-index: 9800;
+      background: linear-gradient(90deg, #2E73E8, #D4AF37, #FFF8D6, #EBC241);
+      box-shadow: 0 0 14px rgba(235, 194, 65, 0.9);
+    }
+
+    /* Shiny Glass Surface */
+    .v-glass {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      transition: transform 0.42s var(--ease-liquid), border-color 0.35s ease, box-shadow 0.42s var(--ease-majestic), background-color 0.45s ease;
+    }
+
+    /* Shiny Gold Gradient Text */
+    .gold-foil {
+      background: linear-gradient(120deg, #A9851C 0%, #F7D76B 30%, #FFF8D6 50%, #D4AF37 70%, #A9851C 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: foilShine 4.5s linear infinite;
+    }
+    @keyframes foilShine { to { background-position: 220% center; } }
+
+    /* ---------- 1. ANIMATED LOGO (Crystal Halo + Breathing V) ---------- */
+    .logo-halo {
+      animation: haloRotate 10s linear infinite;
+      transform-origin: center;
+    }
+    @keyframes haloRotate { to { transform: rotate(360deg); } }
+    .logo-breathe {
+      animation: logoFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(235,194,65,0.45)); }
+      50%      { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(235,194,65,0.85)); }
+    }
+
+    /* ---------- 2. WOMAN BY A LAKE PRELOADER (NO LOAD BAR!) ---------- */
+    #lake-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.9s var(--ease-majestic), visibility 0.9s ease;
+    }
+    .lake-curtain {
+      position: absolute;
+      left: 0; right: 0;
+      height: 50.5%;
+      background: linear-gradient(180deg, #040B1A 0%, #0A1D42 100%);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .lake-curtain.top { top: 0; }
+    .lake-curtain.bottom { bottom: 0; background: linear-gradient(0deg, #040B1A 0%, #0A1D42 100%); }
+    #lake-preloader.open .lake-curtain.top { transform: translateY(-100%); }
+    #lake-preloader.open .lake-curtain.bottom { transform: translateY(100%); }
+    #lake-preloader.open .lake-scene {
+      opacity: 0;
+      transform: scale(1.12);
+    }
+    #lake-preloader.gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lake-scene {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      transition: opacity 0.7s var(--ease-majestic), transform 0.9s var(--ease-majestic);
+    }
+
+    /* Flowing Hair in the Wind */
+    .hair-flow-1 {
+      transform-origin: 146px 76px;
+      animation: windHair1 2.8s ease-in-out infinite;
+    }
+    .hair-flow-2 {
+      transform-origin: 144px 80px;
+      animation: windHair2 3.3s ease-in-out infinite;
+    }
+    @keyframes windHair1 {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50%      { transform: rotate(-9deg) skewX(-6deg) translateX(-4px); }
+    }
+    @keyframes windHair2 {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50%      { transform: rotate(-14deg) translateY(3px) translateX(-6px); }
+    }
+    /* Water Ripples */
+    .water-wave {
+      animation: rippleDrift 4s ease-in-out infinite;
+    }
+    .water-wave-2 {
+      animation: rippleDrift 5.2s ease-in-out infinite reverse;
+    }
+    @keyframes rippleDrift {
+      0%, 100% { transform: translateX(0px); opacity: 0.7; }
+      50%      { transform: translateX(12px); opacity: 1; }
+    }
+    /* Drifting Wind Petals */
+    .petal-drift {
+      animation: petalBlow 4.4s linear infinite;
+    }
+    @keyframes petalBlow {
+      0%   { transform: translate(0,0) rotate(0deg); opacity: 0; }
+      15%  { opacity: 0.9; }
+      85%  { opacity: 0.8; }
+      100% { transform: translate(-110px, 28px) rotate(180deg); opacity: 0; }
+    }
+
+    /* ---------- 3. LIQUID-GLASS DIAGONAL PAGE WIPE ---------- */
+    #diagonal-wipe {
+      position: fixed;
+      inset: -40%;
+      z-index: 9400;
+      pointer-events: none;
+      background: linear-gradient(135deg, #07142E 0%, #153A82 48%, #D4AF37 100%);
+      transform: translate(-110%, -110%) rotate(-12deg);
+      transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #diagonal-wipe.sweep-in { transform: translate(0%, 0%) rotate(-12deg); }
+    #diagonal-wipe.sweep-out { transform: translate(110%, 110%) rotate(-12deg); }
+
+    .v-view { display: none; }
+    .v-view.active {
+      display: block;
+      animation: silkEnter 0.68s var(--ease-majestic) forwards;
+    }
+    @keyframes silkEnter {
+      from { opacity: 0; transform: translateY(24px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- 4. ADDICTIVE WATER-RIPPLE & GOLDEN SHINE BUTTONS ---------- */
+    .v-btn {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-liquid), box-shadow 0.32s ease, filter 0.25s ease;
+    }
+    .v-btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.07); }
+    .v-btn:active { transform: scale(0.93); }
+    .v-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,248,214,0.45) 50%, transparent 75%);
+      transform: translateX(-140%);
+      transition: transform 0.65s var(--ease-majestic);
+    }
+    .v-btn:hover::after { transform: translateX(140%); }
+
+    /* Global Water Ring on Click */
+    .lake-ring {
+      position: fixed;
+      border: 2px solid #EBC241;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9990;
+      transform: translate(-50%, -50%) scale(0.2);
+      animation: ringExpand 0.72s var(--ease-majestic) forwards;
+    }
+    @keyframes ringExpand {
+      to { transform: translate(-50%, -50%) scale(2.8); opacity: 0; border-color: #5FA0FF; }
+    }
+
+    /* Colorful Authentic Social Buttons */
+    .s-wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; box-shadow: 0 10px 26px -6px rgba(37,211,102,0.65); }
+    .s-ig { background: linear-gradient(135deg, #F58529, #DD2A7B 50%, #515BD4); color: #fff; box-shadow: 0 10px 26px -6px rgba(221,42,123,0.65); }
+    .s-tt { background: #07070A; color: #fff; border: 1.5px solid #25F4EE; box-shadow: -4px 0 14px rgba(37,244,238,0.5), 4px 0 14px rgba(254,44,85,0.5); }
+    .s-x  { background: #0D1528; color: #fff; border: 1.5px solid rgba(235,194,65,0.65); box-shadow: 0 10px 26px -6px rgba(235,194,65,0.35); }
+
+    /* ---------- 5. SCROLL REVEALS ---------- */
+    .r-up    { opacity: 0; transform: translateY(38px); transition: all 0.85s var(--ease-majestic); }
+    .r-left  { opacity: 0; transform: translateX(-42px) skewX(2deg); transition: all 0.85s var(--ease-majestic); }
+    .r-right { opacity: 0; transform: translateX(42px) skewX(-2deg); transition: all 0.85s var(--ease-majestic); }
+    .r-scale { opacity: 0; transform: scale(0.88); transition: all 0.8s var(--ease-liquid); }
+    .visible { opacity: 1 !important; transform: translate(0,0) scale(1) skewX(0) !important; }
+
+    /* Product Card */
+    .p-card { transition: transform 0.38s var(--ease-liquid), box-shadow 0.38s var(--ease-majestic), border-color 0.3s ease; }
+    .p-card:hover {
+      transform: translateY(-9px) scale(1.018);
+      border-color: #EBC241;
+      box-shadow: 0 24px 48px -14px rgba(46, 115, 232, 0.38), 0 0 24px -8px rgba(235, 194, 65, 0.45);
+    }
+    .p-card img { transition: transform 0.72s var(--ease-majestic); }
+    .p-card:hover img { transform: scale(1.09); }
+
+    .marquee-row { display: flex; width: max-content; animation: mScroll 28s linear infinite; }
+    .marquee-row:hover { animation-play-state: paused; }
+    @keyframes mScroll { to { transform: translateX(-50%); } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-aurum-400 selection:text-royal-950">
+
+  <div id="scroll-glow"></div>
+
+  <!-- =====================================================================
+       1. WOMAN SITTING BY A LAKE WITH FLOWING HAIR PRELOADER (NO LOAD BAR)
+       ===================================================================== -->
+  <div id="lake-preloader" aria-label="Loading Vivian Beauty House">
+    <div class="lake-curtain top"></div>
+    <div class="lake-curtain bottom"></div>
+
+    <div class="lake-scene px-6">
+      <svg class="w-80 h-60 mx-auto drop-shadow-[0_12px_38px_rgba(95,160,255,0.35)]" viewBox="0 0 320 220" fill="none">
+        <!-- Golden Moon Glow -->
+        <circle cx="96" cy="54" r="30" fill="#FCEAA3" fill-opacity="0.18"/>
+        <circle cx="96" cy="54" r="18" fill="#FCEAA3" fill-opacity="0.88"/>
+
+        <!-- Distant Horizon Hills -->
+        <path d="M0 128Q80 96 160 122T320 116V140H0Z" fill="#0D2452" opacity="0.85"/>
+
+        <!-- Shimmering Blue Lake Surface -->
+        <rect x="0" y="136" width="320" height="84" fill="url(#lakeGrad)"/>
+        <!-- Moon Reflection on Water -->
+        <g class="water-wave">
+          <ellipse cx="96" cy="150" rx="28" ry="3" fill="#FCEAA3" fill-opacity="0.65"/>
+          <ellipse cx="92" cy="164" rx="20" ry="2.2" fill="#FCEAA3" fill-opacity="0.45"/>
+        </g>
+        <g class="water-wave-2">
+          <ellipse cx="185" cy="172" rx="44" ry="2" fill="#5FA0FF" fill-opacity="0.45"/>
+          <ellipse cx="220" cy="186" rx="34" ry="1.8" fill="#FCEAA3" fill-opacity="0.35"/>
+        </g>
+
+        <!-- Lakeside Dock / Stone Bank -->
+        <path d="M128 148Q175 128 248 134L320 144V220H116Z" fill="#07142E" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1"/>
+
+        <!-- Woman Sitting Gracefully Facing the Lake -->
+        <g>
+          <!-- Flowing Gold-Trimmed Gown Seated -->
+          <path d="M150 96C146 112 138 130 126 146C144 150 166 150 182 146C174 128 166 110 162 96Z" fill="url(#blueGown)" stroke="#FCEAA3" stroke-width="1.2"/>
+          <!-- Shoulders & Back -->
+          <path d="M148 80L164 80L162 98L150 98Z" fill="#FCEAA3"/>
+          <!-- Head -->
+          <circle cx="155" cy="70" r="8.5" fill="#FCEAA3"/>
+          <!-- FLOWING HAIR IN THE WIND -->
+          <path class="hair-flow-1" d="M154 62C136 62 118 72 98 78C118 78 134 80 150 86C144 76 148 68 154 62Z" fill="#1C3D80" stroke="#F7D76B" stroke-width="1"/>
+          <path class="hair-flow-2" d="M149 68C128 74 106 88 82 96C106 94 128 92 148 92Z" fill="#0D2452" stroke="#FCEAA3" stroke-width="0.9"/>
+          <!-- Graceful Arm Resting -->
+          <path d="M161 84C172 96 178 112 174 126" stroke="#FCEAA3" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Wind-blown Golden Petals -->
+        <circle class="petal-drift" cx="250" cy="60" r="2.5" fill="#FCEAA3"/>
+        <circle class="petal-drift" style="animation-delay:1.4s" cx="280" cy="84" r="2" fill="#F7D76B"/>
+        <circle class="petal-drift" style="animation-delay:2.6s" cx="230" cy="48" r="2.2" fill="#5FA0FF"/>
+
+        <defs>
+          <linearGradient id="lakeGrad" x1="160" y1="136" x2="160" y2="220" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#153A82"/>
+            <stop offset="0.5" stop-color="#0A1D42"/>
+            <stop offset="1" stop-color="#040B1A"/>
+          </linearGradient>
+          <linearGradient id="blueGown" x1="130" y1="96" x2="180" y2="148" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2E73E8"/>
+            <stop offset="0.6" stop-color="#0D2452"/>
+            <stop offset="1" stop-color="#07142E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h1 class="font-cinzel text-2xl sm:text-4xl font-bold tracking-[0.26em] gold-foil mt-2">VIVIAN BEAUTY HOUSE</h1>
+      <p class="font-serif italic text-lg text-mist-100/85 tracking-widest mt-1">Serenity • Skincare • Radiance</p>
+    </div>
+  </div>
+
+  <!-- DIAGONAL LIQUID-GLASS PAGE WIPE -->
+  <div id="diagonal-wipe">
+    <p id="wipe-title" class="font-cinzel text-4xl sm:text-6xl font-bold tracking-[0.24em] text-aurum-100 uppercase rotate-12"></p>
+  </div>
+
+  <!-- =====================================================================
+       3. STICKY NAVBAR WITH ANIMATED BRAND LOGO
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto v-glass rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl">
+      <button type="button" onclick="navigate('home')" class="v-btn flex items-center gap-3 text-left pr-2">
+        <!-- Animated Logo Slot (Swap with logoUrl inside VIVIAN_CONFIG) -->
+        <div id="brand-logo" class="relative w-12 h-12 flex items-center justify-center shrink-0">
+          <svg class="logo-halo absolute inset-0 w-full h-full" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="30" r="27" stroke="url(#lHalo)" stroke-width="1.6" stroke-dasharray="10 6"/>
+            <circle cx="30" cy="3" r="2.8" fill="#FCEAA3"/>
+            <defs>
+              <linearGradient id="lHalo" x1="0" y1="0" x2="60" y2="60">
+                <stop stop-color="#FCEAA3"/><stop offset="0.5" stop-color="#2E73E8"/><stop offset="1" stop-color="#D4AF37"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="logo-breathe w-9 h-9 rounded-full bg-gradient-to-br from-royal-700 to-royal-950 border border-aurum-300 flex items-center justify-center">
+            <span class="font-cinzel font-extrabold text-lg gold-foil">V</span>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-cinzel font-bold text-base sm:text-xl tracking-[0.14em] gold-foil block">VIVIAN</span>
+          <span class="text-[9.5px] sm:text-[10px] font-bold tracking-[0.34em] uppercase text-royal-600 dark:text-mist-200 block">Beauty House</span>
+        </div>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <div class="hidden lg:flex items-center gap-5 text-xs font-bold uppercase tracking-[0.16em]">
+        <button type="button" onclick="navigate('home')" data-i18n="nav_home" class="hover:text-aurum-400 transition-colors">Home</button>
+        <button type="button" onclick="navigate('gallery')" data-i18n="nav_gallery" class="hover:text-aurum-400 transition-colors">Gallery</button>
+        <button type="button" onclick="navigate('about')" data-i18n="nav_about" class="hover:text-aurum-400 transition-colors">About</button>
+        <button type="button" onclick="navigate('testimonials')" data-i18n="nav_testimonials" class="hover:text-aurum-400 transition-colors">Testimonials</button>
+        <button type="button" onclick="navigate('contact')" data-i18n="nav_contact" class="hover:text-aurum-400 transition-colors">Contacts</button>
+      </div>
+
+      <!-- Signature Controls -->
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="v-btn px-2.5 py-1.5 rounded-xl bg-aurum-400/20 border border-aurum-400/60 text-xs font-extrabold text-royal-900 dark:text-aurum-200">EN</button>
+        <button id="theme-toggle" type="button" aria-label="Theme" class="v-btn p-2 rounded-xl border border-royal-500/35 bg-royal-500/10 text-royal-700 dark:text-aurum-300">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="bag-open" type="button" class="v-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-aurum-600 via-aurum-400 to-aurum-200 text-royal-950 text-xs font-extrabold shadow-lg">
+          <span>✦</span><span id="bag-badge">0</span>
+        </button>
+        <button id="ham-open" type="button" aria-label="Open menu" class="v-btn p-2 rounded-xl bg-royal-700 text-aurum-200 border border-aurum-400/50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h12"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       4. SIGNATURE HAMBURGER DRAWER
+       ===================================================================== -->
+  <div id="ham-ov" class="fixed inset-0 z-[90] hidden bg-royal-950/80 backdrop-blur-sm"></div>
+  <aside id="ham-drawer" class="fixed top-0 right-0 bottom-0 z-[95] w-80 max-w-[88vw] bg-mist-50 dark:bg-royal-950 border-l border-aurum-400/45 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-aurum-400/25 flex items-center justify-between">
+      <div>
+        <p class="font-cinzel font-bold text-lg gold-foil">VIVIAN BEAUTY</p>
+        <p class="text-[10px] tracking-[0.28em] uppercase text-royal-600 dark:text-mist-200">Signature House Menu</p>
+      </div>
+      <button id="ham-close" type="button" class="v-btn w-9 h-9 rounded-xl bg-royal-800 text-aurum-300 font-bold">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-2.5">
+      <button type="button" onclick="navigate('home');closeHam()" class="v-btn w-full text-left px-4 py-3 rounded-2xl v-glass font-cinzel font-bold text-sm flex justify-between"><span data-i18n="nav_home">Home</span><span class="text-aurum-400">✦</span></button>
+      <button type="button" onclick="navigate('gallery');closeHam()" class="v-btn w-full text-left px-4 py-3 rounded-2xl bg-gradient-to-r from-royal-700 to-royal-600 text-white font-cinzel font-bold text-sm flex justify-between shadow-lg"><span data-i18n="nav_gallery">Exclusive Gallery</span><span>→</span></button>
+      <button type="button" onclick="navigate('about');closeHam()" class="v-btn w-full text-left px-4 py-3 rounded-2xl v-glass font-cinzel font-bold text-sm flex justify-between"><span data-i18n="nav_about">About & Heritage</span><span>→</span></button>
+      <button type="button" onclick="navigate('testimonials');closeHam()" class="v-btn w-full text-left px-4 py-3 rounded-2xl v-glass font-cinzel font-bold text-sm flex justify-between"><span data-i18n="nav_testimonials">Client Stories</span><span>→</span></button>
+      <button type="button" onclick="navigate('contact');closeHam()" class="v-btn w-full text-left px-4 py-3 rounded-2xl v-glass font-cinzel font-bold text-sm flex justify-between"><span data-i18n="nav_contact">Contacts & Client Hub</span><span>→</span></button>
+
+      <div class="pt-4 grid grid-cols-2 gap-2">
+        <button type="button" onclick="flipLang()" class="v-btn py-2.5 rounded-xl bg-aurum-400/20 border border-aurum-400/50 text-xs font-bold" data-i18n="sw_lang">Kiswahili / EN</button>
+        <button type="button" onclick="flipTheme()" class="v-btn py-2.5 rounded-xl v-glass text-xs font-bold" data-i18n="sw_theme">Dark / Light</button>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-aurum-400/25 grid grid-cols-2 gap-2">
+      <button type="button" onclick="openWA(I[lang].wa_msg)" class="v-btn s-wa py-2.5 rounded-xl text-xs font-bold">WhatsApp</button>
+      <a id="d-ig" href="#contact" target="_blank" class="v-btn s-ig py-2.5 rounded-xl text-xs font-bold text-center">Instagram</a>
+      <a id="d-tt" href="#contact" target="_blank" class="v-btn s-tt py-2.5 rounded-xl text-xs font-bold text-center">TikTok</a>
+      <a id="d-x" href="#contact" target="_blank" class="v-btn s-x py-2.5 rounded-xl text-xs font-bold text-center">X</a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       5. MAIN MULTI-PAGE CONTENT
+       ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- ================= HOME: PACKED LONG-SCROLL EXPERIENCE ================= -->
+    <div id="view-home" class="v-view active">
+      <!-- Split Vertical Hero -->
+      <section class="sapphire-mesh min-h-[92vh] pt-32 pb-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6 r-left visible">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-aurum-400/50 bg-aurum-400/15 text-xs font-bold uppercase tracking-[0.2em] text-royal-800 dark:text-aurum-200" data-i18n="hero_tag">✦ Luxury Women's Sanctuary</span>
+              <h1 class="font-cinzel font-bold text-4xl sm:text-6xl leading-[1.06]">
+                <span class="gold-foil">VIVIAN</span><br />
+                <span data-i18n="hero_h2">Beauty House</span>
+              </h1>
+              <p class="font-serif italic text-xl sm:text-2xl opacity-90 max-w-lg leading-relaxed" data-i18n="hero_sub">Pure botanical skincare, luminous perfumes, silky artisan body soaps, and curated beauty rituals—crafted to make every woman shine.</p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <a href="#long-catalog" class="v-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-aurum-600 via-aurum-400 to-aurum-200 text-royal-950 font-extrabold text-sm shadow-xl" data-i18n="hero_cta">Explore Collection →</a>
+                <button type="button" onclick="navigate('gallery')" class="v-btn px-7 py-4 rounded-2xl v-glass font-bold text-sm" data-i18n="hero_gal">Exclusive Gallery</button>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button type="button" onclick="openWA(I[lang].wa_msg)" class="v-btn s-wa px-4 py-2 rounded-xl text-xs font-bold">WhatsApp</button>
+                <a id="h-ig" href="#contact" target="_blank" class="v-btn s-ig px-4 py-2 rounded-xl text-xs font-bold">Instagram</a>
+                <a id="h-tt" href="#contact" target="_blank" class="v-btn s-tt px-4 py-2 rounded-xl text-xs font-bold">TikTok</a>
+                <a id="h-x" href="#contact" target="_blank" class="v-btn s-x px-4 py-2 rounded-xl text-xs font-bold">X</a>
+              </div>
+            </div>
+
+            <!-- Arched Mirror Gallery Hero -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4 r-right visible">
+              <div class="p-card h-80 sm:h-96 rounded-t-[8rem] rounded-b-[2rem] overflow-hidden border-2 border-aurum-400/70 shadow-2xl cursor-pointer" onclick="navigate('gallery')">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=85" alt="Skincare Ritual" class="w-full h-full object-cover" />
+              </div>
+              <div class="space-y-4 pt-10">
+                <div class="p-card h-44 rounded-3xl overflow-hidden border border-aurum-400/50 cursor-pointer" onclick="navigate('gallery')">
+                  <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85" alt="Signature Perfume" class="w-full h-full object-cover" />
+                </div>
+                <div class="p-card h-44 rounded-3xl overflow-hidden border border-royal-400/50 cursor-pointer" onclick="navigate('gallery')">
+                  <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=700&q=85" alt="Artisan Body Soap" class="w-full h-full object-cover" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHINY MARQUEE -->
+      <div class="bg-gradient-to-r from-royal-800 via-royal-700 to-royal-800 text-aurum-200 border-y border-aurum-400/50 py-3 overflow-hidden font-cinzel text-sm tracking-[0.26em] uppercase">
+        <div class="marquee-row flex gap-12">
+          <span>✦ Vivian Beauty House</span><span>✦ Skincare</span><span>✦ Perfumes</span><span>✦ Artisan Body Soaps</span><span>✦ Serums & Oils</span><span>✦ Women's Cosmetics</span>
+          <span>✦ Vivian Beauty House</span><span>✦ Skincare</span><span>✦ Perfumes</span><span>✦ Artisan Body Soaps</span><span>✦ Serums & Oils</span><span>✦ Women's Cosmetics</span>
+        </div>
+      </div>
+
+      <!-- LONG SCROLL FULL CATALOG -->
+      <section id="long-catalog" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 r-up">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.28em] text-royal-600 dark:text-aurum-300" data-i18n="cat_ey">Signature Shelf</p>
+              <h2 class="font-cinzel font-bold text-3xl sm:text-5xl mt-1" data-i18n="cat_t">Skincare, Perfumes & Soaps</h2>
+            </div>
+            <div id="cat-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+          <div id="home-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- BEAUTY RITUAL SPOTLIGHT -->
+      <section class="py-20 sapphire-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
+          <div class="v-glass r-scale p-8 rounded-3xl">
+            <p class="font-cinzel text-3xl gold-foil mb-3">01</p>
+            <h3 class="font-cinzel font-bold text-xl mb-2" data-i18n="s1_t">Cleanse & Purify</h3>
+            <p class="text-sm opacity-85 leading-relaxed" data-i18n="s1_d">Gentle botanical body soaps and foaming facial washes that leave skin velvety soft.</p>
+          </div>
+          <div class="v-glass r-scale p-8 rounded-3xl" style="transition-delay:90ms;">
+            <p class="font-cinzel text-3xl gold-foil mb-3">02</p>
+            <h3 class="font-cinzel font-bold text-xl mb-2" data-i18n="s2_t">Hydrate & Glow</h3>
+            <p class="text-sm opacity-85 leading-relaxed" data-i18n="s2_d">Vitamin C serums, golden facial oils, and deep-moisture creams for glass-skin radiance.</p>
+          </div>
+          <div class="v-glass r-scale p-8 rounded-3xl" style="transition-delay:180ms;">
+            <p class="font-cinzel text-3xl gold-foil mb-3">03</p>
+            <h3 class="font-cinzel font-bold text-xl mb-2" data-i18n="s3_t">Signature Scent</h3>
+            <p class="text-sm opacity-85 leading-relaxed" data-i18n="s3_d">Long-lasting floral, amber, and sapphire-musk perfumes crafted to linger effortlessly.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED GALLERY (EXCLUSIVE CONTENT) ================= -->
+    <div id="view-gallery" class="v-view">
+      <section class="pt-32 pb-24 min-h-screen sapphire-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-aurum-400">Exclusive Lookbook</p>
+            <h2 class="font-cinzel font-bold text-4xl sm:text-5xl mt-1 gold-foil" data-i18n="nav_gallery">Exclusive Gallery</h2>
+            <p class="font-serif italic text-xl opacity-85 mt-2">Extra curated beauty shots not shown on the main scroll—tap any look to inquire on WhatsApp.</p>
+          </div>
+          <div id="exclusive-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED ABOUT (HERITAGE & FOUNDER) ================= -->
+    <div id="view-about" class="v-view">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="text-center">
+            <h2 class="font-cinzel font-bold text-4xl sm:text-6xl gold-foil" data-i18n="nav_about">About Vivian Beauty House</h2>
+            <p class="font-serif italic text-2xl mt-3 opacity-85" data-i18n="about_sub">Where royal sapphire calm meets golden radiance.</p>
+          </div>
+          <div class="v-glass rounded-[2rem] p-8 sm:p-12 grid md:grid-cols-2 gap-8 items-center">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" alt="About Vivian Beauty House" class="w-full h-80 object-cover rounded-2xl border border-aurum-400/50"/>
+            <div class="space-y-4">
+              <p class="text-sm sm:text-base opacity-85 leading-relaxed" data-i18n="about_text">Vivian Beauty House was created as a refined sanctuary for women who love authentic skincare, fine perfumes, handcrafted body soaps, and radiant self-care rituals. Every bottle and bar is chosen for purity, scent, and lasting confidence.</p>
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="p-4 rounded-2xl border border-aurum-400/40 bg-aurum-400/10"><p class="font-cinzel text-2xl font-bold gold-foil">100%</p><p class="text-xs font-bold mt-1">Authentic Formulas</p></div>
+                <div class="p-4 rounded-2xl border border-royal-400/40 bg-royal-500/10"><p class="font-cinzel text-2xl font-bold text-royal-600 dark:text-royal-400">VIP</p><p class="text-xs font-bold mt-1">Client Concierge</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED TESTIMONIALS ================= -->
+    <div id="view-testimonials" class="v-view">
+      <section class="pt-32 pb-24 min-h-screen sapphire-mesh">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-14">
+            <h2 class="font-cinzel font-bold text-4xl sm:text-5xl gold-foil" data-i18n="nav_testimonials">Client Stories</h2>
+            <p class="font-serif italic text-xl opacity-85 mt-2">Real glow journeys from our community.</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="v-glass p-8 rounded-3xl"><p class="text-aurum-400 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4">"The sapphire oud perfume stays on my clothes all day. Easily the best beauty house I've tried."</p><p class="font-cinzel font-bold text-sm gold-foil">— Diana L.</p></div>
+            <div class="v-glass p-8 rounded-3xl"><p class="text-aurum-400 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4">"Their artisan honey & blue clay body soaps transformed my skin texture in two weeks."</p><p class="font-cinzel font-bold text-sm gold-foil">— Zawadi K.</p></div>
+            <div class="v-glass p-8 rounded-3xl"><p class="text-aurum-400 mb-3">★★★★★</p><p class="text-sm opacity-85 mb-4">"Fast WhatsApp concierge, luxury wrapping, and genuine skincare products."</p><p class="font-cinzel font-bold text-sm gold-foil">— Rehema M.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= DEDICATED CONTACTS + EDITABLE CLIENT DIRECTORY ================= -->
+    <div id="view-contact" class="v-view">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="v-glass rounded-[2rem] p-8 sm:p-12 text-center space-y-6">
+            <h2 class="font-cinzel font-bold text-4xl sm:text-5xl gold-foil" data-i18n="nav_contact">Contacts & Client Hub</h2>
+            <p class="opacity-85 max-w-xl mx-auto">Connect directly with Vivian Beauty House on WhatsApp, Instagram, TikTok, or X—or browse our VIP Client Directory below.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <button type="button" onclick="openWA(I[lang].wa_msg)" class="v-btn s-wa py-4 rounded-2xl font-bold text-sm">WhatsApp</button>
+              <a id="c-ig" href="#contact" target="_blank" class="v-btn s-ig py-4 rounded-2xl font-bold text-sm">Instagram</a>
+              <a id="c-tt" href="#contact" target="_blank" class="v-btn s-tt py-4 rounded-2xl font-bold text-sm">TikTok</a>
+              <a id="c-x" href="#contact" target="_blank" class="v-btn s-x py-4 rounded-2xl font-bold text-sm">X</a>
+            </div>
+          </div>
+
+          <!-- CLIENT DIRECTORY (Edit `CLIENTS` array in JS to add phone/WhatsApp/socials!) -->
+          <div class="v-glass rounded-[2rem] p-8 space-y-6">
+            <div>
+              <h3 class="font-cinzel font-bold text-2xl gold-foil">Client & VIP Contacts</h3>
+              <p class="text-xs opacity-75 mt-1">Easily add or edit client WhatsApp numbers and social links inside the <code>CLIENTS</code> list in the code.</p>
+            </div>
+            <div id="client-directory" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-royal-950 text-mist-100 border-t border-aurum-400/40 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-cinzel font-bold text-xl gold-foil tracking-[0.18em]">VIVIAN BEAUTY HOUSE</p>
+        <p class="text-xs opacity-70 mt-1">Sapphire Blue & Gold Luxury Cosmetics</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="openWA(I[lang].wa_msg)" class="v-btn s-wa px-4 py-2 rounded-xl text-xs font-bold">WhatsApp</button>
+        <a id="f-ig" href="#contact" target="_blank" class="v-btn s-ig px-4 py-2 rounded-xl text-xs font-bold">Instagram</a>
+        <a id="f-tt" href="#contact" target="_blank" class="v-btn s-tt px-4 py-2 rounded-xl text-xs font-bold">TikTok</a>
+        <a id="f-x" href="#contact" target="_blank" class="v-btn s-x px-4 py-2 rounded-xl text-xs font-bold">X</a>
+      </div>
+      <p class="text-xs opacity-65">© <span id="yr"></span> Vivian Beauty House</p>
+    </div>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <div id="bag-ov" class="fixed inset-0 z-[110] hidden bg-royal-950/75 backdrop-blur-sm"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-mist-50 dark:bg-royal-950 border-l border-aurum-400/45 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-aurum-400/25 flex items-center justify-between">
+      <h3 class="font-cinzel font-bold text-xl gold-foil" data-i18n="bag_t">Your Beauty Bag</h3>
+      <button id="bag-close" type="button" class="v-btn w-9 h-9 rounded-xl bg-royal-800 text-aurum-300 font-bold">✕</button>
+    </div>
+    <div id="bag-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-aurum-400/25 space-y-3">
+      <div class="flex justify-between font-cinzel font-bold text-lg">
+        <span data-i18n="total">Total</span><span id="bag-total" class="gold-foil">TSh 0</span>
+      </div>
+      <button id="bag-wa" type="button" class="v-btn s-wa w-full py-3.5 rounded-2xl font-bold text-sm" data-i18n="checkout">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] px-5 py-3 rounded-2xl bg-gradient-to-r from-aurum-600 to-aurum-300 text-royal-950 font-extrabold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =====================================================================
+       EASY-TO-EDIT CONFIG: LOGO, IMAGES, SOCIALS & CLIENT CONTACTS
+       ===================================================================== -->
+  <script>
+    const VIVIAN_CONFIG = {
+      name: "VIVIAN BEAUTY HOUSE",
+      logoImageUrl: "", // Put your custom logo image URL here anytime!
+      whatsapp: "255700000000", // Replace with your main WhatsApp number
+      currency: "TSh",
+      socials: {
+        instagram: "https://instagram.com/vivianbeautyhouse",
+        tiktok: "https://tiktok.com/@vivianbeautyhouse",
+        x: "https://x.com/vivianbeautyhouse"
+      }
+    };
+
+    // ADD / EDIT YOUR CLIENTS HERE (auto-connects to WhatsApp & Socials!)
+    const CLIENTS = [
+      { name: "Vivian Concierge Desk", role: "Main Boutique Line", phone: "255700000001", instagram: "https://instagram.com/vivianbeautyhouse", tiktok: "https://tiktok.com/@vivianbeautyhouse" },
+      { name: "Client — Amina H.", role: "VIP Skincare Member", phone: "255700000002", instagram: "https://instagram.com", tiktok: "" },
+      { name: "Client — Glory M.", role: "Perfume Collector", phone: "255700000003", instagram: "", tiktok: "https://tiktok.com" }
+    ];
+
+    const PRODUCTS = [
+      { id: 1, cat: "Skincare", price: 42000, name: { en: "Sapphire Glow Serum", sw: "Serum ya Mng'aro" }, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85" },
+      { id: 2, cat: "Perfumes", price: 78000, name: { en: "Midnight Gold Eau de Parfum", sw: "Pafyumu ya Dhahabu" }, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85" },
+      { id: 3, cat: "Body Soaps", price: 18000, name: { en: "Artisan Honey & Clay Soap", sw: "Sabuni ya Asali na Udongo" }, img: "https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=800&q=85" },
+      { id: 4, cat: "Skincare", price: 48000, name: { en: "Velvet Hydration Cream", sw: "Krimu ya Unyevu" }, img: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=85" },
+      { id: 5, cat: "Perfumes", price: 65000, name: { en: "Blue Iris Botanical Mist", sw: "Perfume ya Maua" }, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85" },
+      { id: 6, cat: "Body Soaps", price: 22000, name: { en: "Shea & Oat Luxury Bar", sw: "Sabuni Laini ya Shea" }, img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=800&q=85" },
+      { id: 7, cat: "Cosmetics", price: 32000, name: { en: "Royal Silk Lip & Cheek", sw: "Lipstick & Blush ya Kifahari" }, img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85" },
+      { id: 8, cat: "Skincare", price: 39000, name: { en: "24K Radiance Facial Oil", sw: "Mafuta ya Uso ya Dhahabu" }, img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    // Exclusive Gallery Items (NOT shown on Home long scroll!)
+    const EXCLUSIVE_GALLERY = [
+      { title: "Evening Vanity Ritual", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" },
+      { title: "Golden Hour Perfume Drop", img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85" },
+      { title: "Botanical Spa Soap Trio", img: "https://images.unsplash.com/photo-1546552768-9e3a94b38a59?auto=format&fit=crop&w=800&q=85" },
+      { title: "Dewy Glass-Skin Routine", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" },
+      { title: "Luxury Brushes & Palettes", img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85" },
+      { title: "Silk Serum Edit", img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    const I = {
+      en: {
+        nav_home: "Home", nav_gallery: "Gallery", nav_about: "About", nav_testimonials: "Testimonials", nav_contact: "Contacts",
+        sw_lang: "Kiswahili / EN", sw_theme: "Dark / Light",
+        hero_tag: "✦ Luxury Women's Sanctuary", hero_h2: "Beauty House",
+        hero_sub: "Pure botanical skincare, luminous perfumes, silky artisan body soaps, and curated beauty rituals—crafted to make every woman shine.",
+        hero_cta: "Explore Collection →", hero_gal: "Exclusive Gallery",
+        cat_ey: "Signature Shelf", cat_t: "Skincare, Perfumes & Soaps",
+        s1_t: "Cleanse & Purify", s1_d: "Gentle botanical body soaps and foaming facial washes that leave skin velvety soft.",
+        s2_t: "Hydrate & Glow", s2_d: "Vitamin C serums, golden facial oils, and deep-moisture creams for glass-skin radiance.",
+        s3_t: "Signature Scent", s3_d: "Long-lasting floral, amber, and sapphire-musk perfumes crafted to linger effortlessly.",
+        about_sub: "Where royal sapphire calm meets golden radiance.",
+        about_text: "Vivian Beauty House was created as a refined sanctuary for women who love authentic skincare, fine perfumes, handcrafted body soaps, and radiant self-care rituals.",
+        bag_t: "Your Beauty Bag", total: "Total", checkout: "Checkout on WhatsApp", empty: "Your bag is empty.", add: "+ Add to Bag",
+        wa_msg: "Hello Vivian Beauty House! I'd love to explore your cosmetics."
+      },
+      sw: {
+        nav_home: "Nyumbani", nav_gallery: "Picha Maalum", nav_about: "Kuhusu Sisi", nav_testimonials: "Maoni", nav_contact: "Mawasiliano",
+        sw_lang: "Switch English", sw_theme: "Giza / Mwanga",
+        hero_tag: "✦ Urembo wa Kifahari wa Kike", hero_h2: "Beauty House",
+        hero_sub: "Vipodozi vya ngozi, pafyumu za kuvutia, sabuni za asili za mwili na huduma ya urembo—kwa mwanamke anayejipenda.",
+        hero_cta: "Tazama Bidhaa →", hero_gal: "Picha Maalum",
+        cat_ey: "Rafu Maalum", cat_t: "Skincare, Perfume & Sabuni",
+        s1_t: "Safisha & Lainisha", s1_d: "Sabuni za asili za mwili na uso zinazofanya ngozi kuwa laini.",
+        s2_t: "Unyevu & Mng'aro", s2_d: "Serum za Vitamin C na mafuta ya uso kwa ngozi yenye mng'aro.",
+        s3_t: "Harufu ya Kipekee", s3_d: "Pafyumu zinazodumu siku nzima na kukupa mvuto wa kifahari.",
+        about_sub: "Utulivu wa rangi ya bluu na mng'aro wa dhahabu.",
+        about_text: "Vivian Beauty House ni sehemu maalum kwa wanawake wanaopenda vipodozi halisi, pafyumu bora na sabuni za asili za kifahari.",
+        bag_t: "Kikapu Chako", total: "Jumla", checkout: "Kamilisha WhatsApp", empty: "Kikapu ni kitupu.", add: "+ Weka Kikapuni",
+        wa_msg: "Habari Vivian Beauty House! Ningependa kuona vipodozi vyenu."
+      }
+    };
+
+    let lang = "en", curView = "home", curCat = "All", bag = [];
+
+    // Water-Ring Click Animation Everywhere
+    document.addEventListener("pointerdown", e => {
+      const r = document.createElement("span");
+      r.className = "lake-ring";
+      r.style.width = r.style.height = "36px";
+      r.style.left = e.clientX + "px";
+      r.style.top = e.clientY + "px";
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 750);
+    });
+
+    window.addEventListener("scroll", () => {
+      const d = document.documentElement;
+      document.getElementById("scroll-glow").style.width = `${(d.scrollTop / (d.scrollHeight - d.clientHeight || 1)) * 100}%`;
+    });
+
+    // Seamless Lake Preloader -> Split Curtain Reveal (NO load bar!)
+    window.addEventListener("load", () => {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      if (VIVIAN_CONFIG.logoImageUrl) {
+        document.getElementById("brand-logo").innerHTML = `<img src="${VIVIAN_CONFIG.logoImageUrl}" alt="Logo" class="w-11 h-11 rounded-full object-cover border border-aurum-300"/>`;
+      }
+      ["d-ig","h-ig","c-ig","f-ig"].forEach(id => { const el=document.getElementById(id); if(el) el.href=VIVIAN_CONFIG.socials.instagram; });
+      ["d-tt","h-tt","c-tt","f-tt"].forEach(id => { const el=document.getElementById(id); if(el) el.href=VIVIAN_CONFIG.socials.tiktok; });
+      ["d-x","h-x","c-x","f-x"].forEach(id => { const el=document.getElementById(id); if(el) el.href=VIVIAN_CONFIG.socials.x; });
+
+      const pre = document.getElementById("lake-preloader");
+      setTimeout(() => {
+        pre.classList.add("open");
+        setTimeout(() => pre.classList.add("gone"), 1150);
+      }, 2400);
+
+      applyLang(); renderExclusiveGallery(); renderClients(); observe();
+    });
+
+    function observe() {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("visible"); io.unobserve(x.target); } }), { threshold: 0.12 });
+      document.querySelectorAll(".r-up,.r-left,.r-right,.r-scale").forEach(el => io.observe(el));
+    }
+
+    function navigate(next) {
+      if (next === curView) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const w = document.getElementById("diagonal-wipe");
+      document.getElementById("wipe-title").textContent = I[lang]["nav_" + next] || next;
+      w.classList.remove("sweep-out"); w.classList.add("sweep-in");
+      setTimeout(() => {
+        document.querySelectorAll(".v-view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + next)?.classList.add("active");
+        curView = next;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        w.classList.remove("sweep-in"); w.classList.add("sweep-out");
+        setTimeout(() => w.classList.remove("sweep-out"), 650);
+        setTimeout(observe, 140);
+      }, 520);
+    }
+
+    const hd = document.getElementById("ham-drawer"), ho = document.getElementById("ham-ov");
+    function closeHam() { hd.classList.add("translate-x-full"); ho.classList.add("hidden"); }
+    document.getElementById("ham-open").addEventListener("click", () => { ho.classList.remove("hidden"); hd.classList.remove("translate-x-full"); });
+    document.getElementById("ham-close").addEventListener("click", closeHam);
+    ho.addEventListener("click", closeHam);
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById("lang-toggle").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (I[lang][k]) el.textContent = I[lang][k]; });
+      renderPills(); renderProducts(); renderBag();
+    }
+    function flipLang() { lang = lang === "en" ? "sw" : "en"; applyLang(); toast(lang === "sw" ? "Kiswahili" : "English"); }
+    function flipTheme() { document.documentElement.classList.toggle("dark"); }
+    document.getElementById("lang-toggle").addEventListener("click", flipLang);
+    document.getElementById("theme-toggle").addEventListener("click", flipTheme);
+
+    function renderPills() {
+      const cats = ["All", "Skincare", "Perfumes", "Body Soaps", "Cosmetics"];
+      document.getElementById("cat-pills").innerHTML = cats.map(c =>
+        `<button type="button" onclick="setCat('${c}')" class="v-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold border ${curCat===c ? 'bg-gradient-to-r from-aurum-600 to-aurum-300 text-royal-950 border-aurum-300 shadow-lg' : 'v-glass'}">${c}</button>`
+      ).join("");
+    }
+    function setCat(c) { curCat = c; renderPills(); renderProducts(); }
+
+    function renderProducts() {
+      const list = PRODUCTS.filter(p => curCat === "All" || p.cat === curCat);
+      document.getElementById("home-catalog-grid").innerHTML = list.map(p => `
+        <article class="p-card v-glass rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] overflow-hidden bg-royal-950">
+            <img src="${p.img}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-950/85 text-aurum-300 border border-aurum-400/40 text-[10px] font-bold uppercase">${p.cat}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-cinzel font-bold text-base leading-snug">${p.name[lang]}</h3>
+              <p class="font-bold gold-foil mt-1">${VIVIAN_CONFIG.currency} ${p.price.toLocaleString()}</p>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" onclick="addBag(${p.id})" class="v-btn col-span-4 py-2.5 rounded-xl bg-gradient-to-r from-aurum-600 to-aurum-300 text-royal-950 font-extrabold text-xs">${I[lang].add}</button>
+              <button type="button" onclick="openWA('Hello Vivian Beauty House! ${p.name.en} (${VIVIAN_CONFIG.currency} ${p.price.toLocaleString()})')" class="v-btn s-wa col-span-1 rounded-xl font-bold text-xs">WA</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function renderExclusiveGallery() {
+      document.getElementById("exclusive-gallery-grid").innerHTML = EXCLUSIVE_GALLERY.map(g => `
+        <div class="p-card relative h-80 rounded-3xl overflow-hidden border border-aurum-400/50 cursor-pointer" onclick="openWA('Hello Vivian Beauty House! Inquiry about: ${g.title}')">
+          <img src="${g.img}" alt="${g.title}" loading="lazy" class="w-full h-full object-cover"/>
+          <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/95 to-transparent">
+            <p class="font-cinzel text-aurum-200 font-bold text-base">${g.title}</p>
+            <p class="text-[11px] text-mist-100/80">Tap to order on WhatsApp →</p>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderClients() {
+      document.getElementById("client-directory").innerHTML = CLIENTS.map(c => `
+        <div class="p-5 rounded-2xl border border-aurum-400/35 bg-royal-500/10 space-y-3">
+          <div>
+            <p class="font-cinzel font-bold text-sm gold-foil">${c.name}</p>
+            <p class="text-xs opacity-75">${c.role}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${c.phone ? `<button type="button" onclick="window.open('https://wa.me/${c.phone}','_blank')" class="v-btn s-wa px-3 py-1.5 rounded-lg text-[11px] font-bold">WhatsApp</button>` : ''}
+            ${c.instagram ? `<a href="${c.instagram}" target="_blank" class="v-btn s-ig px-3 py-1.5 rounded-lg text-[11px] font-bold">IG</a>` : ''}
+            ${c.tiktok ? `<a href="${c.tiktok}" target="_blank" class="v-btn s-tt px-3 py-1.5 rounded-lg text-[11px] font-bold">TikTok</a>` : ''}
+          </div>
+        </div>`).join("");
+    }
+
+    function addBag(id) {
+      const p = PRODUCTS.find(x => x.id === id), ex = bag.find(x => x.id === id);
+      if (ex) ex.qty++; else bag.push({ ...p, qty: 1 });
+      renderBag(); toast(`✦ ${p.name[lang]}`);
+    }
+    function chQty(id, d) {
+      const it = bag.find(x => x.id === id); if (!it) return;
+      it.qty += d; if (it.qty <= 0) bag = bag.filter(x => x.id !== id);
+      renderBag();
+    }
+    function renderBag() {
+      document.getElementById("bag-badge").textContent = bag.reduce((s, x) => s + x.qty, 0);
+      document.getElementById("bag-total").textContent = `${VIVIAN_CONFIG.currency} ${bag.reduce((s, x) => s + x.price * x.qty, 0).toLocaleString()}`;
+      const el = document.getElementById("bag-list");
+      if (!bag.length) { el.innerHTML = `<p class="text-center py-10 opacity-70 text-sm">${I[lang].empty}</p>`; return; }
+      el.innerHTML = bag.map(i => `
+        <div class="v-glass rounded-2xl p-3 flex gap-3 items-center">
+          <img src="${i.img}" class="w-14 h-16 object-cover rounded-xl"/>
+          <div class="flex-1 min-w-0">
+            <p class="font-cinzel font-bold text-xs truncate">${i.name[lang]}</p>
+            <p class="text-xs font-bold gold-foil">${VIVIAN_CONFIG.currency} ${i.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" onclick="chQty(${i.id},-1)" class="w-6 h-6 rounded-lg border border-aurum-400/50 text-xs font-bold">−</button>
+              <span class="text-xs font-bold">${i.qty}</span>
+              <button type="button" onclick="chQty(${i.id},1)" class="w-6 h-6 rounded-lg bg-aurum-400 text-royal-950 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    const bd = document.getElementById("bag-drawer"), bo = document.getElementById("bag-ov");
+    document.getElementById("bag-open").addEventListener("click", () => { bo.classList.remove("hidden"); bd.classList.remove("translate-x-full"); });
+    document.getElementById("bag-close").addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    bo.addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    document.getElementById("bag-wa").addEventListener("click", () => {
+      if (!bag.length) return toast(I[lang].empty);
+      const txt = bag.map(i => `• ${i.name[lang]} x${i.qty} = ${VIVIAN_CONFIG.currency} ${(i.price*i.qty).toLocaleString()}`).join("\n");
+      openWA(`Hello ${VIVIAN_CONFIG.name}!\n\n${txt}`);
+    });
+
+    function openWA(msg) { window.open(`https://wa.me/${VIVIAN_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer"); }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+      clearTimeout(window.__vt); window.__vt = setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2200);
+    }
+  </script>
+</body>
+</html>
